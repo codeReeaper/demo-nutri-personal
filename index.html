@@ -41,6 +41,10 @@
       <a href="#servicos">Serviços</a>
       <a href="#planos">Planos</a>
       <a href="#faq">Dúvidas</a>
+      <a class="menu-profissional" href="#agendar" data-abrir-painel>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3M8 18h5"/></svg>
+        Área do profissional
+      </a>
       <a class="menu-cta" href="#agendar">Agendar</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
@@ -125,10 +129,16 @@
     <h2>Garanta seu horário</h2>
 
     <div class="agenda-caixa">
-      <!-- Alternância discreta: visão do cliente x painel do profissional -->
-      <div class="agenda-abas">
-        <button class="aba ativa" id="abaCliente">Agendar</button>
-        <button class="aba" id="abaPainel">Painel do profissional</button>
+      <!-- Alternância bem visível: visão do cliente x painel do dono -->
+      <div class="agenda-abas" role="tablist" aria-label="Agendar ou ver a agenda do profissional">
+        <button class="aba ativa" id="abaCliente" role="tab" aria-selected="true" aria-controls="visaoCliente">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>
+          <span>Agendar<small>para o cliente</small></span>
+        </button>
+        <button class="aba" id="abaPainel" role="tab" aria-selected="false" aria-controls="visaoPainel">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+          <span>Painel do profissional<small>agenda do dono</small></span>
+        </button>
       </div>
 
       <!-- Fluxo do cliente: serviço → dia → horário → dados → sinal → confirmação -->
@@ -202,9 +212,10 @@
       </div>
 
       <!-- Painel do profissional: lista agendamentos salvos neste navegador -->
-      <div id="visaoPainel" class="oculta">
-        <h3>Agenda (demonstração)</h3>
-        <p class="nota">Agendamentos feitos nesta página aparecem aqui. Cancelar libera o horário na hora. Na versão real, o painel é protegido por senha e sincroniza entre aparelhos.</p>
+      <div id="visaoPainel" class="oculta" role="tabpanel">
+        <h3>Agenda do profissional</h3>
+        <p class="nota">Aqui o dono acompanha todos os agendamentos. Cancelar libera o horário na hora. Na versão real, o painel é protegido por senha e sincroniza entre aparelhos.</p>
+        <div class="painel-resumo" id="painelResumo" aria-live="polite"></div>
         <div id="listaPainel"></div>
       </div>
     </div>
@@ -227,6 +238,7 @@
   <footer class="rodape">
     <p><strong>VICTOR ANDRADE</strong> · Nutricionista e Personal Trainer</p>
     <p>Atendimento presencial e online para todo o Brasil</p>
+    <p class="rodape-profissional"><a href="#agendar" data-abrir-painel>Área do profissional</a></p>
     <p class="credito">Modelo demonstrativo criado pela <span>Andrade Vixtor</span> — sites, produtos digitais e automação</p>
   </footer>
 

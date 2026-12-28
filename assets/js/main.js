@@ -219,12 +219,17 @@ const abaPainel = document.getElementById('abaPainel');
 function trocarAba(painel) {
   abaCliente.classList.toggle('ativa', !painel);
   abaPainel.classList.toggle('ativa', painel);
+  abaCliente.setAttribute('aria-selected', String(!painel));
+  abaPainel.setAttribute('aria-selected', String(painel));
   document.getElementById('visaoCliente').classList.toggle('oculta', painel);
   document.getElementById('visaoPainel').classList.toggle('oculta', !painel);
   if (painel) renderPainel();
 }
 abaCliente.addEventListener('click', () => trocarAba(false));
 abaPainel.addEventListener('click', () => trocarAba(true));
+// Atalhos do cabeçalho e do rodapé: rolam até a seção já com o painel aberto
+document.querySelectorAll('[data-abrir-painel]').forEach((link) =>
+  link.addEventListener('click', () => trocarAba(true)));
 
 // Mascara telefone na lista (privacidade na demonstração)
 const mascarar = (tel) => tel.length >= 4 ? '•••••' + tel.slice(-4) : '••••';
@@ -232,15 +237,27 @@ const mascarar = (tel) => tel.length >= 4 ? '•••••' + tel.slice(-4) : 
 function renderPainel() {
   const lista = lerAgendamentos().sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
   const caixa = document.getElementById('listaPainel');
+  // Data local de hoje (AAAA-MM-DD), sem o deslocamento do fuso do toISOString
+  const agora = new Date();
+  const hojeISO = [agora.getFullYear(), String(agora.getMonth() + 1).padStart(2, '0'), String(agora.getDate()).padStart(2, '0')].join('-');
+  const deHoje = lista.filter((a) => a.data === hojeISO).length;
+  const totalSinais = lista.reduce((soma, a) => soma + (Number(a.preco) || 0) / 2, 0);
+  document.getElementById('painelResumo').innerHTML = `
+    <div class="painel-metrica"><strong>${lista.length}</strong><span>Agendamentos</span></div>
+    <div class="painel-metrica"><strong>${deHoje}</strong><span>Para hoje</span></div>
+    <div class="painel-metrica sinais"><strong>${real(totalSinais)}</strong><span>Previsto em sinais</span></div>`;
   if (!lista.length) {
-    caixa.innerHTML = '<div class="painel-vazio">Nenhum agendamento ainda.<br>Faça um teste na aba “Agendar” e ele aparece aqui.</div>';
+    caixa.innerHTML = '<div class="painel-vazio">Nenhum agendamento ainda — faça um teste na aba Agendar e ele aparece aqui.</div>';
     return;
   }
   caixa.innerHTML = lista.map((a) => `
     <div class="painel-item">
       <div>
-        <strong>${a.servico} · ${dataBonita(a.data)} às ${a.hora}</strong>
-        <span>${a.nome} · Whats ${mascarar(a.whats)} · Objetivo: ${a.objetivo} · Código ${a.codigo} · Sinal ${real(a.preco / 2)}</span>
+        <strong>${a.servico}</strong>
+        <span class="painel-detalhes">${dataBonita(a.data)} às ${a.hora}<br>
+        ${a.nome} · WhatsApp ${mascarar(a.whats)}<br>
+        Objetivo: ${a.objetivo} · Código ${a.codigo}</span>
+        <span class="painel-status">Sinal de 50% pago (simulado): ${real(a.preco / 2)}</span>
       </div>
       <button class="btn-cancelar" data-cancelar="${a.codigo}">Cancelar</button>
     </div>`).join('');
