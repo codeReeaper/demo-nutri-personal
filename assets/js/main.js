@@ -60,7 +60,7 @@ document.getElementById('gradeServicos').innerHTML = SERVICOS.map((s) => `
     <p>${s.desc}</p>
     <p class="preco">${real(s.preco)} <small>/ sessão</small></p>
     <p class="duracao">⏱ ${s.duracao} · sinal de ${real(s.preco / 2)}</p>
-    <button class="btn btn-lima" data-agendar="${s.id}">Agendar</button>
+    <button class="btn btn-primario" data-agendar="${s.id}">Agendar</button>
   </article>`).join('');
 
 // ---------- Cards de planos (mensal x trimestral −15%) ----------
@@ -75,7 +75,7 @@ function renderPlanos() {
       <p class="preco">${real(total)} <small>${rotulo}</small></p>
       ${periodo === 'trimestral' ? `<p class="duracao">equivale a ${real(total / 3)}/mês</p>` : ''}
       <p>${p.itens.map((i) => `✓ ${i}`).join('<br>')}</p>
-      <a class="btn ${p.destaque ? 'btn-lima' : 'btn-ghost'}"
+      <a class="btn ${p.destaque ? 'btn-primario' : 'btn-ghost'}"
          href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! Quero saber mais do plano ${p.nome} (${periodo}).`)}"
          target="_blank" rel="noopener">Quero este plano</a>
     </article>`;

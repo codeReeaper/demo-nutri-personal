@@ -6,7 +6,9 @@ Nenhum dado real de prospect entra antes do fechamento.
 ## Estrutura
 ```
 index.html                  página única (hero, método, serviços, planos, agendamento, FAQ)
-assets/css/style.css        visual (preto #050505 + verde-lima #C6FF00)
+assets/css/style.css        visual próprio do nicho saúde/performance: tema claro
+                            off-white #faf7f2, verde profundo #1d5c4d,
+                            petróleo #12332b, terracota #e86a33 (CTAs)
 assets/js/main.js           serviços/planos/horários + fluxo de agendamento
 assets/img/logo-simbolo.svg monograma VA (favicon + cabeçalho)
 ```
