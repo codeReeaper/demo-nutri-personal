@@ -1,0 +1,7 @@
+<!-- Monograma VA — favicon e cabeçalho. Trocar pelo logo do cliente ao fechar. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#050505"/>
+  <rect x="3" y="3" width="94" height="94" rx="20" fill="none" stroke="#c6ff00" stroke-width="3"/>
+  <text x="50" y="66" text-anchor="middle" font-family="Archivo, Arial, sans-serif"
+        font-size="42" font-weight="900" fill="#c6ff00">VA</text>
+</svg>
